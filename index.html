@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Dự đoán giá nhà</title>
+  <style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #eef2f7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+
+  .form-container {
+    background-color: #fff;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 320px; /* Thu nhỏ khung lại */
+  }
+
+  h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 20px;
+    color: #333;
+  }
+
+  label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+    color: #444;
+    font-size: 14px;
+  }
+
+  input[type="text"],
+  select {
+    width: 100%;
+    padding: 7px;
+    margin-top: 4px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+  }
+
+  input[type="submit"] {
+    margin-top: 18px;
+    width: 100%;
+    padding: 9px;
+    background-color: #007bff;
+    color: #fff;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  input[type="submit"]:hover {
+    background-color: #0056b3;
+  }
+
+  h2 {
+    text-align: center;
+    color: #2e7d32;
+    margin-top: 18px;
+    font-size: 16px;
+  }
+</style>
+
+</head>
+<body>
+  <div class="form-container">
+    <h1>Dự đoán giá nhà ở California</h1>
+    <form method="POST">
+      <label>Longitude:</label>
+      <input type="text" name="longitude">
+
+      <label>Latitude:</label>
+      <input type="text" name="latitude">
+
+      <label>Housing Median Age:</label>
+      <input type="text" name="housing_median_age">
+
+      <label>Total Rooms:</label>
+      <input type="text" name="total_rooms">
+
+      <label>Total Bedrooms:</label>
+      <input type="text" name="total_bedrooms">
+
+      <label>Population:</label>
+      <input type="text" name="population">
+
+      <label>Households:</label>
+      <input type="text" name="households">
+
+      <label>Median Income:</label>
+      <input type="text" name="median_income">
+
+      <label>Ocean Proximity:</label>
+      <select name="ocean_proximity">
+        <option value="INLAND">INLAND</option>
+        <option value="NEAR BAY">NEAR BAY</option>
+        <option value="NEAR OCEAN">NEAR OCEAN</option>
+        <option value="<1H OCEAN">&lt;1H OCEAN</option>
+        <option value="ISLAND">ISLAND</option>
+      </select>
+
+      <input type="submit" value="Dự đoán">
+    </form>
+
+    <h2>{{ prediction_text }}</h2>
+  </div>
+</body>
+</html>
